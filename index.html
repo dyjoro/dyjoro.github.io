@@ -41,14 +41,14 @@ body{margin:0;background:var(--bg);color:var(--gold);font:17px/1.5 "Crimson Text
 <style>
 main{max-width:760px;margin:0 auto;padding:0 14px 40px}
 article{border-top:1px solid var(--line);padding:26px 0 30px}
-.t{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.pr{font-size:22px;font-weight:600;white-space:nowrap}
-h2{margin:0;font-size:26px;font-weight:600;line-height:1.15}
-dl{display:flex;flex-wrap:wrap;margin:10px 0 16px;padding-top:10px;border-top:1px solid var(--line)}
-dl div{padding:0 14px 4px 0;margin-right:14px;border-right:1px solid var(--line)}
+.t{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pr{font-size:clamp(18px,5.6vw,26px);font-weight:600;white-space:nowrap}
+h2{margin:0;font-size:clamp(18px,5.6vw,26px);font-weight:600;line-height:1.15}
+dl{display:flex;flex-wrap:nowrap;margin:10px 0 16px;padding-top:10px;border-top:1px solid var(--line)}
+dl div{flex:1 1 auto;padding:0 6px 4px 0;margin-right:6px;border-right:1px solid var(--line)}
 dl div:last-child{border-right:0}
-dt{color:var(--dim);font-size:11px;letter-spacing:.18em;text-transform:uppercase}
-dd{margin:0;font-weight:600;font-size:16px}
+dt{color:var(--dim);font-size:clamp(8px,2.2vw,11px);letter-spacing:.14em;text-transform:uppercase}
+dd{margin:0;font-weight:600;font-size:clamp(11px,3.3vw,16px);white-space:nowrap}
 main img{display:block;width:100%;height:100%;object-fit:cover;border:1px solid #5c4f38;background:#0d0d0e}
 .g3{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:auto auto;gap:8px}
 .g3 .a{grid-row:1/3;aspect-ratio:auto}

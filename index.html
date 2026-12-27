@@ -135,7 +135,10 @@ const J=[
 {id:"candongas-espiral",f:"espiral",r:4.5,v:"tb",fotos:2,tipo:"aretes",sub:"candongas",n:"Candongas espiral",p:2310000,d:{Oro:"18K Ley 750 Italiano",Peso:"4.71 g"}},
 {id:"topos-oruga",f:"oruga",r:5.5,v:"tb",fotos:2,tipo:"aretes",sub:"topos",n:"Topos oruga",p:350000,d:{Oro:"18K Ley 750",Cierre:"Rosca de seguridad"}},
 {id:"topos-piedra-azul",f:"piedraazul",r:3.5,v:"tb",fotos:2,tipo:"aretes",sub:"topos",n:"Topos piedra azul",p:240000,d:{Oro:"18K Ley 750",Cierre:"Rosca de seguridad"}},
-{id:"topos-bola-lisa",f:"bolalisa",r:6.5,v:"tb",fotos:2,tipo:"aretes",sub:"topos",n:"Topos bola lisa",p:200000,d:{Oro:"18K Ley 750",Cierre:"Rosca de seguridad"}}
+{id:"topos-bola-lisa",f:"bolalisa",r:6.5,v:"tb",fotos:2,tipo:"aretes",sub:"topos",n:"Topos bola lisa",p:200000,d:{Oro:"18K Ley 750",Cierre:"Rosca de seguridad"}},
+{id:"candongas-ovaladas",f:"ovaladas",r:3.7,v:"tb",fotos:2,tipo:"aretes",sub:"candongas",n:"Candongas ovaladas",p:1230000,d:{Oro:"18K Ley 750 Italiano",Peso:"2.5 g"}},
+{id:"candongas-espiral-pequenas",f:"espiralp",r:6.2,v:"tb",fotos:2,tipo:"aretes",sub:"candongas",n:"Candongas espiral pequeñas",p:490000,d:{Oro:"18K Ley 750 Italiano"}},
+{id:"topos-gatico",f:"gatico",r:2.7,v:"tb",fotos:2,tipo:"aretes",sub:"topos",n:"Topos gatico",p:280000,d:{Oro:"18K Ley 750",Cierre:"Rosca de seguridad"}}
 ];
 const EJ=[],DIB={};
 const T=[["todo","Todo"],["cadenas","Cadenas"],["pulseras","Pulseras"],["aretes","Aretes"],["dijes","Dijes"]],S=[["","Todos"],["topos","Topos"],["candongas","Candongas"]];
@@ -173,7 +176,7 @@ function pinta(){
   $("n").textContent=ej.length?"Ejemplo":vista.length+(vista.length===1?" joya":" joyas");
   $("grid").className="grid"+(cols===3?" tres":"");
   document.querySelectorAll(".ver button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.c===cols));
-  $("grid").innerHTML=vista.map((j,i)=>{const lz=i>5?'loading="lazy"':"";return `<article class="j"><div class="f"><div class="car">${[...j.v].map((k,q)=>`<a href="#${j.id}" ${q?'tabindex="-1"':""} aria-label="Ver ${j.n}, ${med(j)}"><img src="fotos/${j.f}-${k}.jpg?v=2" alt="" ${q?'loading="lazy"':lz} draggable="false"></a>`).join("")}</div>${j.v[1]?`<img class="enc" src="fotos/${j.f}-${j.v[1]}.jpg?v=2" alt="" ${lz}>${flechas}`:""}</div>${j.v[1]?puntos(j.v.length):'<div class="pts"></div>'}<b>${j.n}</b><span class="m">${med(j)}</span><div class="com"><strong>${pr(j.p)}</strong></div></article>`}).join("")
+  $("grid").innerHTML=vista.map((j,i)=>{const lz=i>5?'loading="lazy"':"";return `<article class="j"><div class="f"><div class="car">${[...j.v].map((k,q)=>`<a href="#${j.id}" ${q?'tabindex="-1"':""} aria-label="Ver ${[j.n,med(j)].filter(Boolean).join(", ")}"><img src="fotos/${j.f}-${k}.jpg?v=2" alt="" ${q?'loading="lazy"':lz} draggable="false"></a>`).join("")}</div>${j.v[1]?`<img class="enc" src="fotos/${j.f}-${j.v[1]}.jpg?v=2" alt="" ${lz}>${flechas}`:""}</div>${j.v[1]?puntos(j.v.length):'<div class="pts"></div>'}<b>${j.n}</b><span class="m">${med(j)}</span><div class="com"><strong>${pr(j.p)}</strong></div></article>`}).join("")
    +ej.map(e=>`<div class="j ej"><div class="f">${DIB[e[0]]}</div><b>${e[1]}</b><span class="m">${e[0]==="topos"?"medida":"medida · peso"}</span><div class="com"><strong>$ precio</strong></div></div>`).join("");
   vigia.disconnect();document.querySelectorAll("#grid .car").forEach(c=>vigia.observe(c));
 }

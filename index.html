@@ -113,7 +113,7 @@ h1{font:600 30px/1.1 var(--ser);color:var(--gold);margin:6px 0 10px}
 .fot button{overflow:hidden;border:1px solid #4a3f2c;border-radius:4px;background:#060606;cursor:pointer}
 .fot img{width:100%;height:100%;object-fit:cover;display:block}
 .fot.t{grid-template:minmax(0,1fr) 29.500% / 1.32fr 1fr}.fot.t button:first-child{grid-row:1/3}
-.fot.d{grid-template-columns:1fr 1fr}.vis.d .car,.vis.u .car{height:min(108vw,760px)}
+.fot.a{grid-template-rows:minmax(0,300fr) minmax(0,368fr)}.fot.d{grid-template-columns:1fr 1fr}.vis.d .car,.vis.u .car{height:min(108vw,760px)}
 .ped{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 22%);padding:18px 14px 14px}
 .ped a{display:flex;align-items:center;justify-content:center;gap:9px;max-width:732px;margin:0 auto;height:52px;border-radius:99px;background:var(--gold);color:#17130b;font-weight:600;font-size:clamp(16px,4.700vw,20px)}
 .ped a{gap:.4em}.ped svg{width:1.6em;height:1.6em;fill:currentColor}
@@ -132,14 +132,19 @@ const J=[
 {id:"cadena-tejido-cubano",f:"cubano26",r:8,v:"hcb",fotos:3,tipo:"cadenas",n:"Cadena tejido cubano",p:1270000,d:{Oro:"18K Ley 750 Italiano",Largo:"30 cm",Peso:"2.6 g"}},
 {id:"pulsera-tejido-chinesco-19-cm",f:"pchinesco",r:4,v:"hcb",fotos:3,tipo:"pulseras",n:"Pulsera tejido chinesco",p:800000,d:{Oro:"18K Ley 750 Italiano",Largo:"19 cm",Ancho:"2.5 mm",Peso:"1.73 g"}},
 {id:"dije-de-cristo-2-5-cm",f:"cristo25",r:2,v:"tr",fotos:2,tipo:"dijes",n:"Dije de Cristo",p:540000,d:{Oro:"18K Ley 750 Italiano",Largo:"2.5 cm",Peso:"1.17 g"}},
-{id:"dije-letra-d-1-5-cm",f:"letrad",r:7,v:"t",fotos:1,tipo:"dijes",n:"Dije letra D",p:130000,d:{Oro:"18K Ley 750",Largo:"1.5 cm",Peso:"0.3 g"}}
+{id:"dije-letra-d-1-5-cm",f:"letrad",r:7,v:"t",fotos:1,tipo:"dijes",n:"Dije letra D",p:130000,d:{Oro:"18K Ley 750",Largo:"1.5 cm",Peso:"0.3 g"}},
+{id:"candongas-entorchadas",f:"entorchadas",r:2.5,v:"tb",fotos:2,tipo:"aretes",sub:"candongas",n:"Candongas entorchadas",p:2350000,d:{Oro:"18K Ley 750 Italiano",Peso:"4.8 g"}},
+{id:"candongas-espiral",f:"espiral",r:4.5,v:"tb",fotos:2,tipo:"aretes",sub:"candongas",n:"Candongas espiral",p:2310000,d:{Oro:"18K Ley 750 Italiano",Peso:"4.71 g"}},
+{id:"topos-oruga",f:"oruga",r:5.5,v:"tb",fotos:2,tipo:"aretes",sub:"topos",n:"Topos oruga",p:350000,d:{Oro:"18K Ley 750",Cierre:"Rosca de seguridad"}},
+{id:"topos-piedra-azul",f:"piedraazul",r:3.5,v:"tb",fotos:2,tipo:"aretes",sub:"topos",n:"Topos piedra azul",p:240000,d:{Oro:"18K Ley 750",Cierre:"Rosca de seguridad"}},
+{id:"topos-bola-lisa",f:"bolalisa",r:6.5,v:"tb",fotos:2,tipo:"aretes",sub:"topos",n:"Topos bola lisa",p:200000,d:{Oro:"18K Ley 750",Cierre:"Rosca de seguridad"}}
 ];
 const EJ=[],DIB={};
 const T=[["todo","Todo"],["cadenas","Cadenas"],["pulseras","Pulseras"],["aretes","Aretes"],["dijes","Dijes"]],S=[["","Todos"],["topos","Topos"],["candongas","Candongas"]];
 const $=i=>document.getElementById(i),pr=n=>"$ "+n.toLocaleString("es-CO"),WA=document.querySelector(".wa svg").outerHTML;
 let tipo="todo",sub="",cols=2,vista=[],desdeGrid=false,ant=null;$("wi").outerHTML=WA;
 try{cols=+localStorage.dyjCols||2}catch(e){}
-const med=j=>[j.d.Largo||j.d.Medida,j.d.Peso].filter(Boolean).join(" · ");
+const med=j=>[j.d.Largo||j.d.Medida,j.d.Peso||j.d.Cierre].filter(Boolean).join(" · ");
 const fl=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const puntos=n=>'<div class="pts">'+Array.from({length:n},(_,i)=>`<i${i?"":' class="on"'}></i>`).join("")+"</div>";
 const flechas=`<button class="fle" data-m="-1" tabindex="-1" aria-label="Foto anterior">${fl("M15 5l-7 7 7 7")}</button><button class="fle" data-m="1" tabindex="-1" aria-label="Foto siguiente">${fl("M9 5l7 7-7 7")}</button>`;
@@ -184,8 +189,8 @@ $("grid").onclick=e=>{const a=e.target.closest(".car a");if(a&&largo){largo=fals
 function ficha(){
   const j=J.find(x=>x.id===location.hash.slice(1)),h=$("hoja");
   if(!j){if(!h.hidden){h.hidden=true;document.body.classList.remove("fijo");const a=ant&&document.querySelector(`a[href="${ant}"]`);if(a)a.focus({preventScroll:true})}desdeGrid=false;return}
-  const L=vista.includes(j)?vista:J,i=L.indexOf(j),k3=["","u","d","t"][j.fotos];
-  const alt=["",j.fotos===2?", reverso":" en la mano",", broche y sello"];
+  const L=vista.includes(j)?vista:J,i=L.indexOf(j),k3=j.tipo==="aretes"?"a":["","u","d","t"][j.fotos];
+  const alt=["",j.tipo==="aretes"?", de cerca":j.fotos===2?", reverso":" en la mano",", broche y sello"];
   h.innerHTML=`<div class="in"><div class="nav"><button data-x>${fl("M15 5l-7 7 7 7")}Catálogo</button><span><button data-v="${L[(i-1+L.length)%L.length].id}" aria-label="Joya anterior">${fl("M15 5l-7 7 7 7")}</button><button data-v="${L[(i+1)%L.length].id}" aria-label="Joya siguiente">${fl("M9 5l7 7-7 7")}</button></span></div>
   <div class="tit"><h2>${j.n}</h2><p>${pr(j.p)}</p></div><dl class="dat">${Object.entries(j.d).map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
   <div class="vis ${k3}"><div class="car"><div class="fot ${k3}">${Array.from({length:j.fotos},(_,k)=>`<button data-z="${k}" aria-label="Ver esta foto sola"><img src="fotos/${j.f}-${k+1}.jpg?v=2" alt="${j.n}${alt[k]}"></button>`).join("")}</div>${j.fotos>1?Array.from({length:j.fotos},(_,k)=>`<img src="fotos/${j.f}-${k===1&&j.fotos===3?"m":k+1}.jpg?v=2" alt="${j.n}${alt[k]}" loading="lazy">`).join(""):""}</div>${j.fotos>1?flechas:""}</div>${j.fotos>1?puntos(j.fotos+1):""}</div>

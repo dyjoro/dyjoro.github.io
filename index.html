@@ -146,7 +146,7 @@ const T=[["todo","Todo"],["cadenas","Cadenas"],["pulseras","Pulseras"],["aretes"
 const $=i=>document.getElementById(i),pr=n=>"$ "+n.toLocaleString("es-CO"),WA=document.querySelector(".wa svg").outerHTML;
 let tipo="todo",sub="",cols=2,vista=[],desdeGrid=false,ant=null;$("wi").outerHTML=WA;
 try{cols=+localStorage.dyjCols||2}catch(e){}
-const med=j=>[j.d.Largo||j.d.Medida,j.d.Peso||j.d.Cierre].filter(Boolean).join(" · ");
+const med=j=>[j.d.Largo||j.d.Medida,j.d.Peso||j.d.Cierre,/Italiano/.test(j.d.Oro)&&"Italiano"].filter(Boolean).join(" · ");
 const fl=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const puntos=n=>'<div class="pts">'+Array.from({length:n},(_,i)=>`<i${i?"":' class="on"'}></i>`).join("")+"</div>";
 const flechas=`<button class="fle" data-m="-1" tabindex="-1" aria-label="Foto anterior">${fl("M15 5l-7 7 7 7")}</button><button class="fle" data-m="1" tabindex="-1" aria-label="Foto siguiente">${fl("M9 5l7 7-7 7")}</button>`;
